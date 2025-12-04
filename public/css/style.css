@@ -1,0 +1,335 @@
+/* Variables */
+:root {
+    --primary: #6C63FF;
+    --secondary: #2A2D3E;
+    --text: #ffffff;
+    --accent: #FF6584;
+}
+
+/* Base + Animated Background */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+html, body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Containers */
+.glass-container {
+    width: min(960px, 92vw);
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    padding: 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    padding: 18px;
+}
+
+/* Buttons */
+.btn {
+    appearance: none;
+    border: none;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #8b84ff);
+    box-shadow: 0 6px 16px rgba(108, 99, 255, 0.35);
+}
+.btn-secondary {
+    background: linear-gradient(135deg, #3b3f5c, #2A2D3E);
+    box-shadow: 0 6px 16px rgba(42, 45, 62, 0.35);
+}
+.btn-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.35);
+}
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+.btn-welcome {
+    padding: 14px 26px;
+    font-size: 1.05rem;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: .85rem;
+}
+
+/* Floating Inputs */
+.input-group {
+    position: relative;
+    margin: 12px 0;
+}
+.input-group input,
+.input-group textarea,
+.input-group select,
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.75);
+    pointer-events: none;
+    transition: all .2s ease;
+    background: transparent;
+}
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus,
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.25);
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label,
+.input-group select:focus + label {
+    top: -8px;
+    transform: none;
+    font-size: .80rem;
+    color: var(--primary);
+    background: rgba(255,255,255,0.12);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+/* Layout helpers */
+.welcome-container {
+    text-align: center;
+    color: #fff;
+}
+.welcome-buttons { display: flex; gap: 12px; justify-content: center; }
+
+/* Tables modern */
+.table-modern {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+.table-modern th,
+.table-modern td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+.table-modern thead th {
+    background: rgba(255,255,255,0.10);
+}
+
+/* Animations */
+.fade-in { animation: fadeInUp .6s ease both; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translate3d(0, 16px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Utility */
+.center { display:flex; align-items:center; justify-content:center; }
+:root {
+    --primary: #6C63FF;
+    --secondary: #2A2D3E;
+    --accent: #FF6584;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --card-hover: rgba(255, 255, 255, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Fond animé Mesh Gradient */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- GLASSMORPHISM --- */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 1000px; /* Largeur max du dashboard */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* --- GRILLE DASHBOARD --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* --- CARTES --- */
+.card {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    /* Pour l'effet 3D JS */
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: var(--card-hover);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h3 { margin-bottom: 10px; font-size: 1.5rem; color: var(--primary); }
+.card.highlight { border: 1px solid var(--primary); }
+
+/* --- BOUTONS --- */
+/* --- BOUTONS GÉNÉRAUX --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Poppins', sans-serif; /* Pour être sûr de la police */
+}
+
+/* --- BOUTON PRIMAIRE (Bleu/Violet) --- */
+.btn-primary {
+    background: linear-gradient(90deg, #6C63FF, #4A90E2);
+    color: white; /* <--- C'EST CETTE LIGNE QUI EST IMPORTANTE */
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+}
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.6);
+}
+
+/* --- FORMULAIRES FLOTTANTS --- */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+.input-group input, .input-group textarea, .input-group select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    color: rgba(255,255,255,0.7);
+    pointer-events: none;
+    transition: 0.3s;
+}
+/* Animation du label quand on clique */
+.input-group input:focus, .input-group input:valid {
+    border-color: var(--primary);
+    background: rgba(255,255,255,0.2);
+}
+.input-group input:focus ~ label, .input-group input:valid ~ label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    background: var(--primary);
+    padding: 2px 8px;
+    border-radius: 5px;
+    color: white;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.badge {
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
